@@ -9,5 +9,4 @@ build:
   freeDiskSpace: false
   exasolDbVersions:
     - "2026.1.2" # Latest version
-    - "2025.1.16" # Latest LTS version
-    - "8.29.13" # Latest 8.x LTS version
+    - "2025.1.17" # Latest LTS version
