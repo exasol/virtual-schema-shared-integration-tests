@@ -4,7 +4,6 @@ import java.sql.*;
 import java.util.*;
 import java.util.function.Function;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -55,7 +54,8 @@ public class ScalarFunctionParameterFinder {
     private static List<String> generateCombination(final Collection<String> availableColumns,
             final List<String> previousIterationParameters) {
         return previousIterationParameters.stream()
-                .flatMap(addPermutation(availableColumns)).collect(Collectors.toList());
+                .flatMap(addPermutation(availableColumns))
+                .toList();
     }
 
     private static Function<String, Stream<String>> addPermutation(
@@ -138,7 +138,8 @@ public class ScalarFunctionParameterFinder {
             final Stream<String> possibleParameters, final Statement statement) {
         return possibleParameters
                 .map(parameterCombination -> this.runFunctionOnExasol(function, parameterCombination, statement))
-                .filter(Objects::nonNull).collect(Collectors.toList());
+                .filter(Objects::nonNull)
+                .toList();
     }
 
     private ScalarFunctionLocalRun runFunctionOnExasol(final String function, final String parameters,
