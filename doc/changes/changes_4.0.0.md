@@ -1,12 +1,20 @@
-# Virtual Schema Shared Integration Tests 4.0.0, released 2026-??-??
+# Virtual Schema Shared Integration Tests 4.0.0, released 2026-12-02
 
-Code name:
+Code name: Dependency security findings
 
 ## Summary
 
-## Features
+This release tracks three security findings in test dependencies.
 
-* ISSUE_NUMBER: description
+## Breaking Changes
+
+This project now requires Java 17 for building and using.
+
+## Security
+
+* #63: CVE-2026-132043 (number deserialization race condition) in dependency `org.eclipse:yasson:jar:3.0.4:test`.
+* #61: CVE-2026-119078 (repeated Blake3 key derivation yields identical keys) in dependency `commons-codec:commons-codec:jar:1.19.0:test`.
+* #59: CVE-2026-116486 (class loader type confusion) in dependency `org.objenesis:objenesis:jar:3.3:test`.
 
 ## Dependency Updates
 
