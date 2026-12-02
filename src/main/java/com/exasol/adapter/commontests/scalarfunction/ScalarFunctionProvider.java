@@ -9,6 +9,11 @@ import com.exasol.errorreporting.ExaError;
  * This class provides a set of scalar functions, supported by the Exasol database.
  */
 public class ScalarFunctionProvider {
+    /** Create a scalar function provider. */
+    public ScalarFunctionProvider() {
+        // No initialization is required.
+    }
+
     /**
      * Get scalar functions supported by the Exasol database.
      * 
