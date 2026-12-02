@@ -75,8 +75,8 @@
         <dependency>
             <groupId>org.apache.derby</groupId>
             <artifactId>derby</artifactId>
-            <!-- Versions >= 10.16.x require Java 17. Do not upgrade while using Java 11. -->
-            <version>10.17.1.0</version>
+            <!-- Versions >= 10.17.x require Java 21. Do not upgrade while using Java 17. -->
+            <version>10.16.1.1</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -109,7 +109,7 @@
                 <artifactId>ossindex-maven-plugin</artifactId>
                 <configuration>
                     <excludeVulnerabilityIds>
-                        <!-- org.apache.derby:derby:jar:10.14.2.0 is required only for tests, newer versions don't support Java 8 any more. -->
+                        <!-- org.apache.derby:derby:jar is required only for tests -->
                         <exclude>CVE-2022-46337</exclude>
                     </excludeVulnerabilityIds>
                 </configuration>
