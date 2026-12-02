@@ -75,6 +75,7 @@ public abstract class ScalarFunctionsTestBase {
     /**
      * Create a new instance of {@link ScalarFunctionsTestBase}.
      */
+    @SuppressWarnings("this-escape") // Fixing this would require major refactoring
     protected ScalarFunctionsTestBase() {
         this.dialectSpecificExcludes = getTestSetup().getDialectSpecificExcludes().stream().map(String::toLowerCase)
                 .collect(Collectors.toSet());
