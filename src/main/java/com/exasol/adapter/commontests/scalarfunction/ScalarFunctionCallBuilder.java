@@ -5,9 +5,14 @@ package com.exasol.adapter.commontests.scalarfunction;
  */
 public class ScalarFunctionCallBuilder {
 
+    /** Create a scalar function call builder. */
+    public ScalarFunctionCallBuilder() {
+        // No initialization is required.
+    }
+
     /**
      * Build a scalar function call.
-     * 
+     *
      * @param function   function name
      * @param parameters parameters
      * @return scalar function call

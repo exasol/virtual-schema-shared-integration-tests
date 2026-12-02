@@ -13,8 +13,7 @@ import com.exasol.containers.ExasolContainer;
 
 class ScalarFunctionProviderIT {
     @SuppressWarnings("resource") // Will be closed by stopContainer()
-    private static final ExasolContainer<? extends ExasolContainer<?>> CONTAINER = new ExasolContainer<>()
-            .withReuse(true);
+    private static final ExasolContainer CONTAINER = new ExasolContainer().withReuse(true);
 
     @BeforeAll
     static void startContainer() {
