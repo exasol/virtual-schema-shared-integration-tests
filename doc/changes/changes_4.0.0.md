@@ -28,7 +28,7 @@ This project now requires Java 17 for building and using.
 
 * Updated `com.exasol:exasol-testcontainers:8.0.2` to `9.0.0`
 * Updated `com.exasol:test-db-builder-java:4.0.3` to `5.0.0`
-* Added `com.h2database:h2:2.4.240`
+* Added `com.h2database:h2:2.5.252`
 * Removed `org.apache.derby:derby:10.15.2.0`
 * Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
 
