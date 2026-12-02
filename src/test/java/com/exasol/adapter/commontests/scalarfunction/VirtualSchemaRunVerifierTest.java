@@ -22,7 +22,7 @@ class VirtualSchemaRunVerifierTest {
 
     @BeforeEach
     void beforeEach() throws SQLException {
-        this.connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        this.connection = DriverManager.getConnection("jdbc:h2:mem:");
         this.statement = this.connection.createStatement();
         this.virtualSchemaRunVerifier = this.createVirtualSchemaRunVerifier();
         this.createTestTable();
