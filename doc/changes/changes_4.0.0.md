@@ -12,7 +12,6 @@ Code name:
 
 ### Compile Dependency Updates
 
-* Updated `com.exasol:hamcrest-resultset-matcher:1.7.4` to `1.7.5`
 * Updated `com.exasol:virtual-schema-common-java:18.1.0` to `18.1.1`
 * Updated `org.junit.jupiter:junit-jupiter-api:5.14.4` to `6.1.3`
 * Updated `org.junit.jupiter:junit-jupiter-params:5.14.4` to `6.1.3`
