@@ -4,6 +4,7 @@ sources:
     modules:
       - integration_tests
       - maven_central
+      - mockito_agent
 build:
   runnerOs: ubuntu-latest
   freeDiskSpace: false
