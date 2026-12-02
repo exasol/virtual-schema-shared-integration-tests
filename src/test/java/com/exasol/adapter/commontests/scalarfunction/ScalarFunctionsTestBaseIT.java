@@ -22,8 +22,7 @@ public class ScalarFunctionsTestBaseIT extends ScalarFunctionsTestBase
         implements TestSetup, VirtualSchemaTestSetupProvider {
 
     @SuppressWarnings("resource") // Will be closed by afterAllTeardown()
-    private static final ExasolContainer<? extends ExasolContainer<?>> CONTAINER = new ExasolContainer<>()
-            .withReuse(true);
+    private static final ExasolContainer CONTAINER = new ExasolContainer().withReuse(true);
 
     private static Connection connection;
     private static ExasolObjectFactory exasolObjectFactory;
