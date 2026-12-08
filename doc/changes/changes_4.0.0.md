@@ -1,4 +1,4 @@
-# Virtual Schema Shared Integration Tests 4.0.0, released 2026-12-07
+# Virtual Schema Shared Integration Tests 4.0.0, released 2026-12-08
 
 Code name: Dependency security findings
 
