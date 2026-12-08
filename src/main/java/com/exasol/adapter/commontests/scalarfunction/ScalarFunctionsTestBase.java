@@ -75,6 +75,7 @@ public abstract class ScalarFunctionsTestBase {
     /**
      * Create a new instance of {@link ScalarFunctionsTestBase}.
      */
+    @SuppressWarnings("this-escape") // Fixing this would require major refactoring
     protected ScalarFunctionsTestBase() {
         this.dialectSpecificExcludes = getTestSetup().getDialectSpecificExcludes().stream().map(String::toLowerCase)
                 .collect(Collectors.toSet());
@@ -609,7 +610,8 @@ public abstract class ScalarFunctionsTestBase {
     private VirtualSchemaTestSetup createVirtualSchemaTestSetup() {
         final List<Column> columns = createColumns();
         final List<Object> rowWithExampleValues = this.dataTypeWithExampleValues.stream()
-                .map(DataTypeWithExampleValue::getExampleValue).collect(Collectors.toList());
+                .map(DataTypeWithExampleValue::getExampleValue)
+                .toList();
         final CreateVirtualSchemaTestSetupRequest request = new CreateVirtualSchemaTestSetupRequest(
                 TableRequest.builder(MY_TABLE).columns(columns).row(rowWithExampleValues).build());
         return getTestSetup().getVirtualSchemaTestSetupProvider().createSingleTableVirtualSchemaTestSetup(request);
@@ -649,7 +651,8 @@ public abstract class ScalarFunctionsTestBase {
                         .toString());
             } else {
                 final List<ScalarFunctionLocalRun> filteredRuns = successfulScalarFunctionLocalRuns.stream()
-                        .filter(run -> !isTestDisabledFor(getExcludeKey(function, run))).collect(Collectors.toList());
+                        .filter(run -> !isTestDisabledFor(getExcludeKey(function, run)))
+                        .toList();
                 this.parameterCache.removeFunction(function);
                 if (!this.virtualSchemaRunVerifier.quickCheckIfFunctionBehavesSameOnVs(function, filteredRuns,
                         statement)) {
@@ -658,8 +661,10 @@ public abstract class ScalarFunctionsTestBase {
                             .assertFunctionBehavesSameOnVirtualSchema(function, filteredRuns, statement);
                     this.parameterCache.setFunctionsValidParameterCombinations(function, successfulParameters);
                 } else {
-                    this.parameterCache.setFunctionsValidParameterCombinations(function, filteredRuns.stream()
-                            .map(ScalarFunctionLocalRun::getParameters).collect(Collectors.toList()));
+                    final List<String> combinations = filteredRuns.stream()
+                            .map(ScalarFunctionLocalRun::getParameters)
+                            .toList();
+                    this.parameterCache.setFunctionsValidParameterCombinations(function, combinations);
                 }
                 this.parameterCache.flush();
             }
